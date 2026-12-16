@@ -1,0 +1,76 @@
+MI50 32 GB / San Ace B97   |   Prototype 1   |   dimensions in mm
+
+PARTS AND FIT
+Print 01-MI50-plate first. It doubles as the card gauge. Leave the stock cooler in place.
+Looking at the loose plate as modelled, the wide opening is on the left. The reference
+cooler spans x=0 to 97. Use its left edge and long top surface as datums. Hole centres
+(right, down) are (8,29.5), (24,29.5), (40,29.5), (92,27). The first three have 16 mm
+pitch. The 3.6 mm clearances assume M3 hardware. Check thread, head diameter and
+available depth on your card. Use low heads up to 5.5 mm diameter and preserve the
+original thread engagement accounting for the 3 mm plate and any removed hardware.
+All holes must line up freely. Check the stepped opening against the actual fins and
+dry-fit BOTH 8-pin plugs and their latches. Route leads out of the open side of the
+notch before the duct widens. Check bend clearance with the duct in hand. Stop if
+any plug is loaded or the plate masks the intake. The mounting pattern comes from
+a community MI50 adapter, so a different cooler revision may require changes.
+
+Print Test-outlet-ring to check the B97 before the long print. It is a gauge only.
+The socket cavity is 59.2 x 34.2 with 7 mm engagement. Measure the discharge and
+check the lead exit and any moulded ribs. The outlet should seat flush against the
+step. Use thin compressible gasket tape inside the collar to take up actual play.
+
+ENVELOPE AND ASSEMBLY
+CAD axes: Z along the extension, X across the 97 mm end, Y across the two slots.
+Plate touches card at Z=0. Blower discharge seats at Z=49. Nominal end Z=146.1,
+allow 147.1 with the catalog tolerance, plus any unseated gap. The case budget of
+150 leaves little margin. The hard parts span Y=-35.6 to +2.6 (38.2 total).
+Check placement against actual slot boundaries. Keep tie locks outside the side
+faces. Clear X=-23 to +108, i.e. 23 and 11 beyond the reference cooler ends.
+Allow for screw heads, tie tails and wires. The blower needs free space to draw air
+through its broad face. Check for a neighbouring card or case wall blocking it.
+
+Print only 01 and 02 for the final unit. Use heat-resistant filament such as ASA
+with a suitable enclosed printer or a high-temperature service. Use 0.2 mm layers,
+4 perimeters, plate flat. Put the duct's broad card face down. Use removable supports
+under external lugs and check the inside taper in the slicer. Remove all loose strands.
+Use the blower ring with its larger opening up. STEP assembly shows the two printed
+parts in mating position. STLs use mm. Source uses Python with cadquery-ocp 7.8.
+
+1. With power disconnected, fit the plate using the four matching card fasteners.
+2. Fit the duct to the plate with two M3 x 12 through bolts and nuts in the outer ears.
+   Hold the nuts on the card side, outside the cooler edges. Check for board clearance
+   before tightening. Seal any gaps externally using removable heat-resistant foil-free
+   tape. Keep screws, tape and wiring clear of the fins and PCB.
+3. Seat the blower with its housing extending toward the narrow end of the card port,
+   air arrow pointing into the card. Route two narrow 2.5 mm cable ties through the
+   4.2 mm side tunnels and corresponding blower mounting ears, one per side. Use
+   long ties (250 mm or longer) and keep loops along the perimeter away from the rotor.
+   Add a chassis support or tether at a spare fan ear to take the 190 g blower load.
+4. Use a powered 12 V four-wire fan controller rated for startup and at least 0.9 A
+   continuous, with tach feedback. Fan has loose wires. Red +12 V, black ground,
+   yellow tach, brown PWM (25 kHz). Check the controller pinout. Open PWM runs full,
+   zero duty stops this fan. Disable fan stop and configure a fan-failure response.
+
+THERMAL CHECK
+AMD specifies 300 W peak. At 300 W, air density 1.2 kg/m3 and specific heat
+1005 J/kg K, a 25 C bulk air rise requires about 21.1 CFM actually through the fins.
+This is a heat balance, not a junction temperature prediction. On the manufacturer's
+12 V curve at 21 CFM the blower has roughly 210 Pa available at full speed.
+The 60% duty curve approaches zero pressure near 24 CFM. Actual flow depends on
+duct, fin and exhaust resistance. No MI50 pressure-loss curve or measured temperatures
+for this assembly are available. At 4500 rpm the catalog rating is 56 dBA at 1 m.
+Begin at full fan. Confirm exhaust at the I/O bracket and stable fan tach. Record
+idle temperatures, then increase workload in steps with monitoring of GPU edge,
+junction, HBM and board power where available (Linux amdgpu hwmon). Stop for
+fan loss, temperature climbing toward a reported critical limit, or throttling.
+After a stable sustained run, tune PWM downward in small steps and repeat the
+same load. Keep full-speed override. If noise at a stable speed is excessive,
+reduce board power before trying a lower fan setting.
+
+REFERENCES
+https://www.amd.com/en/products/specifications/accelerators.html
+https://github.com/issuj/mi50-sunon-efb0251s3-c010-s9a/blob/main/shroud.scad
+https://products.sanyodenki.com/en/sanace/dc/blower/9BMB12P2F01/
+https://publish.sanyodenki.com/library/books/San_Ace_E/book/data/San_Ace_E.pdf#page=270
+See pp. 270, 272 and 275 for wiring, pressure curves and dimensions.
+https://www.digikey.de/en/products/detail/sanyo-denki-america-inc/9BMB12P2F01/6192093
